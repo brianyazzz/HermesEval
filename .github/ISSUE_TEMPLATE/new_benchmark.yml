@@ -1,0 +1,95 @@
+name: New Benchmark Submission
+description: Submit a new evaluation benchmark for HermesEval
+title: "[Benchmark] "
+labels: ["new-benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Submit a New Benchmark
+        Fill out this template to submit a new evaluation task. Our pipeline will automatically evaluate Nous models on your benchmark and post results here.
+
+  - type: input
+    id: benchmark_name
+    attributes:
+      label: Benchmark Name
+      description: A short, descriptive name for your benchmark
+      placeholder: "e.g., medical-reasoning-v1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What does this benchmark evaluate? What capability or knowledge domain does it test?
+      placeholder: "This benchmark evaluates..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt_template
+    attributes:
+      label: Prompt Template
+      description: The prompt template used for evaluation. Use {input} as placeholder for the sample input.
+      placeholder: |
+        You are an expert in {domain}. Answer the following question:
+        
+        {input}
+        
+        Provide your answer in the format: Answer: <your answer>
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_format
+    attributes:
+      label: Expected Output Format
+      description: How should the model format its response?
+      placeholder: "e.g., Multiple choice (A/B/C/D), numeric answer, free-form text"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scoring_criteria
+    attributes:
+      label: Scoring Criteria
+      description: How should responses be scored?
+      placeholder: "e.g., exact match, contains answer, semantic similarity"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample_data
+    attributes:
+      label: Sample Data
+      description: Provide at least 10 sample data points in JSON format
+      placeholder: |
+        ```json
+        [
+          {"input": "What is 2+2?", "expected": "4"},
+          {"input": "Capital of Japan?", "expected": "Tokyo"}
+        ]
+        ```
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty Level
+      options:
+        - Easy
+        - Medium
+        - Hard
+        - Expert
+    validations:
+      required: true
+
+  - type: input
+    id: domain
+    attributes:
+      label: Knowledge Domain
+      placeholder: "e.g., mathematics, medicine, coding, general knowledge"
+    validations:
+      required: true
